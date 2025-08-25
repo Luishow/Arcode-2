@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Poppins', sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+  }
+  
+  /* Ajuste para o Safari no iOS */
+  @supports (-webkit-touch-callout: none) {
+    .min-h-screen {
+      min-height: -webkit-fill-available;
+    }
+    body, html {
+      height: -webkit-fill-available;
+    }
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(95, 14, 228, 0.5); }
+  50% { text-shadow: 0 0 30px rgba(95, 14, 228, 0.8); }
+}
+
+@keyframes matrix {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, #5F0EE4, #00F961);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.matrix-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.matrix-line {
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #00F961);
+  animation: matrix 3s linear infinite;
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #00F961;
+  width: 0;
+  animation: 
+    typing 3.5s steps(40, end) forwards,
+    blink .75s step-end infinite;
+}
+
+.tech-grid {
+  background-image: 
+    linear-gradient(rgba(95, 14, 228, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(95, 14, 228, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Ajustes para telas pequenas */
+@media (max-width: 640px) {
+  .typing-effect {
+    animation: typing 2.5s steps(30, end) forwards,
+               blink .75s step-end infinite;
+  }
+  
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
